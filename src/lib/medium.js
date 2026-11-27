@@ -20,43 +20,62 @@ function pickCdata(block, tag) {
 
 function estimateReadTime(html) {
   const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-  const words = text.split(" ").length;
+  const words = text.split(" ").filter(Boolean).length;
   return Math.max(1, Math.round(words / 200));
 }
 
-export async function getMediumPosts(limit = 3) {
-  try {
-    const res = await fetch(MEDIUM_RSS, {
-      next: { revalidate: 3600 },
-      headers: { Accept: "application/rss+xml, application/xml, text/xml" },
+function slugOf(url) {
+  return url.split("?")[0].replace(/\/$/, "").split("/").pop();
+}
+
+async function fetchFeed() {
+  const res = await fetch(MEDIUM_RSS, {
+    next: { revalidate: 3600 },
+    headers: { Accept: "application/rss+xml, application/xml, text/xml" },
+  });
+  if (!res.ok) return [];
+  const xml = await res.text();
+  const items = [];
+  const itemRegex = /<item>([\s\S]*?)<\/item>/g;
+  let match;
+  while ((match = itemRegex.exec(xml)) !== null) {
+    const block = match[1];
+    const link = pickCdata(block, "link").split("?")[0];
+    const content = pickCdata(block, "content:encoded") || pickCdata(block, "description");
+    const brief = content.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 180);
+    items.push({
+      slug: slugOf(link),
+      title: pickCdata(block, "title"),
+      url: link,
+      publishedAt: pickCdata(block, "pubDate"),
+      brief,
+      readTimeInMinutes: estimateReadTime(content),
     });
-    if (!res.ok) return [];
-    const xml = await res.text();
-    const items = [];
-    const itemRegex = /<item>([\s\S]*?)<\/item>/g;
-    let match;
-    while ((match = itemRegex.exec(xml)) !== null && items.length < limit) {
-      const block = match[1];
-      const title = pickCdata(block, "title");
-      const link = pickCdata(block, "link").split("?")[0];
-      const pubDate = pickCdata(block, "pubDate");
-      const content = pickCdata(block, "content:encoded") || pickCdata(block, "description");
-      const brief = content
-        .replace(/<[^>]+>/g, " ")
-        .replace(/\s+/g, " ")
-        .trim()
-        .slice(0, 200);
-      const readTimeInMinutes = estimateReadTime(content);
-      items.push({
-        slug: link,
-        title,
-        url: link,
-        publishedAt: pubDate,
-        brief,
-        readTimeInMinutes,
-      });
+  }
+  return items;
+}
+
+/**
+ * Returns Medium posts for the Writing section.
+ * - If `curated` (an array of slugs) is provided, returns those posts in that
+ *   order, resolving live date / read-time / brief from the feed. Curated
+ *   slugs not found in the feed are skipped (keeps off-brand posts out).
+ * - Otherwise falls back to the `limit` most recent posts from the feed.
+ */
+export async function getMediumPosts(curated = null, limit = 3) {
+  try {
+    const feed = await fetchFeed();
+    if (feed.length === 0) return [];
+
+    if (Array.isArray(curated) && curated.length > 0) {
+      const bySlug = new Map(feed.map((p) => [p.slug, p]));
+      const picked = curated
+        .map((slug) => bySlug.get(slugOf(slug)))
+        .filter(Boolean);
+      return picked.slice(0, limit);
     }
-    return items;
+
+    return feed.slice(0, limit);
   } catch (err) {
     console.error("medium fetch failed", err);
     return [];

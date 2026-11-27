@@ -1,15 +1,43 @@
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
+import { Bricolage_Grotesque, Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
+import TopBanner from "@/components/TopBanner";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CommandPalette from "@/components/CommandPalette";
-import GradientMesh from "@/components/GradientMesh";
 import SmoothScroll from "@/components/SmoothScroll";
 import { site } from "@/data/site";
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  weight: ["400", "600", "700", "800"],
+  variable: "--font-bricolage",
+  display: "swap",
+});
+const instrument = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
+  display: "swap",
+});
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-inter",
+  display: "swap",
+});
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-jetbrains",
+  display: "swap",
+});
+
+const description =
+  "Full-stack engineer with 4+ years shipping production platforms — new product features, fast APIs and AI-powered analytics, built, deployed and released end to end.";
 
 export const metadata = {
   metadataBase: new URL(site.url),
@@ -17,22 +45,22 @@ export const metadata = {
     default: `${site.name} — ${site.role}`,
     template: `%s — ${site.name}`,
   },
-  description:
-    "Software engineer with 4+ years shipping production web platforms — frontend, APIs, and modernization at 1Digitalstack.ai.",
+  description,
   keywords: [
     "Masood Akhtar Vaheed",
     "Vaheed Shaik",
+    "full-stack engineer",
     "software engineer",
-    "full stack developer",
     "next.js",
     "react",
     "typescript",
     "node.js",
     "postgresql",
+    "AI tooling",
+    "deployments",
     "portfolio",
     "freelance software engineer",
     "Hyderabad",
-    "1Digitalstack",
   ],
   authors: [{ name: site.name }],
   creator: site.name,
@@ -41,14 +69,14 @@ export const metadata = {
     locale: "en_US",
     url: site.url,
     title: `${site.name} — ${site.role}`,
-    description: "Software engineer with 4+ years shipping production web platforms — frontend, APIs, and modernization at 1Digitalstack.ai.",
+    description,
     siteName: site.name,
     images: [{ url: "/images/og-image.jpg", width: 1200, height: 630, alt: `${site.name} portfolio` }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.name} — ${site.role}`,
-    description: "Software engineer with 4+ years shipping production web platforms.",
+    description,
     images: ["/images/og-image.jpg"],
     creator: "@vaheedsk36",
   },
@@ -64,7 +92,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   const ga = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS;
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html
+      lang="en"
+      className={`${bricolage.variable} ${instrument.variable} ${inter.variable} ${jetbrains.variable}`}
+    >
       <body className="bg-bg text-fg font-sans antialiased min-h-screen flex flex-col relative">
         {ga && (
           <>
@@ -74,9 +105,8 @@ export default function RootLayout({ children }) {
             </Script>
           </>
         )}
-        <GradientMesh />
-        <div className="noise-overlay" aria-hidden />
         <SmoothScroll>
+          <TopBanner />
           <Header />
           <main className="flex-1 relative z-10">{children}</main>
           <Footer />

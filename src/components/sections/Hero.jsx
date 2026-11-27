@@ -1,112 +1,114 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "motion/react";
-import { FaArrowRight, FaArrowDown } from "react-icons/fa6";
-import Container from "../Container";
-import Spotlight from "../ui/Spotlight";
-import DotPattern from "../ui/DotPattern";
-import BorderBeam from "../ui/BorderBeam";
-import { CharsReveal, WordsReveal } from "../ui/TextReveal";
-import { site, currently } from "@/data/site";
+import { site, heroInfo } from "@/data/site";
+import { ArrowRight, ArrowUpRight } from "../Glyphs";
 
 export default function Hero() {
   return (
-    <section className="relative min-h-[100svh] flex items-center overflow-hidden">
-      <Spotlight className="z-0" />
-      <DotPattern className="z-0 opacity-60" />
+    <section
+      id="top"
+      className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-14 px-5 pb-16 pt-6 md:px-10 md:pb-24 md:pt-14"
+    >
+      {/* Left column */}
+      <div className="min-w-0 flex-[999_1_600px]">
+        <div className="rise d1 inline-flex items-center gap-2.5 rounded-full border border-line py-2 pl-3 pr-4 font-mono text-xs uppercase tracking-[0.08em] text-muted">
+          <span className="dot h-[9px] w-[9px] rounded-full bg-accent" />
+          {site.pillStatus}
+        </div>
 
-      <Container className="relative z-10 pt-32 pb-20 md:pt-40 md:pb-32">
-        {/* Eyebrow pill with avatar */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
-          className="relative inline-flex items-center gap-2.5 rounded-full border border-border-strong bg-surface/60 backdrop-blur-sm pl-1 pr-4 py-1 mb-8 overflow-hidden"
+        <h1
+          className="rise d2 mt-7 font-display font-extrabold leading-[0.88] tracking-[-0.055em]"
+          style={{ fontSize: "clamp(56px, 9vw, 140px)" }}
         >
-          <span className="relative">
-            <Image
-              src={site.avatar}
-              alt={site.name}
-              width={28}
-              height={28}
-              className="rounded-full ring-2 ring-accent/40"
-              priority
-            />
-            <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-accent ring-2 ring-bg" />
-          </span>
-          <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-fg/90">
-            {site.pillStatus}
-          </span>
-          <BorderBeam size={80} duration={6} />
-        </motion.div>
-
-        {/* Headline */}
-        <h1 className="text-[clamp(2.5rem,8vw,7rem)] font-semibold tracking-[-0.04em] leading-[0.95]">
-          <span className="block text-gradient">
-            <CharsReveal text="Masood Akhtar" />
-          </span>
-          <span className="block text-gradient-accent">
-            <CharsReveal text="Vaheed." delay={0.6} />
+          Masood
+          <br />
+          Akhtar{" "}
+          <span className="font-serif font-normal italic tracking-[-0.02em] text-accent">
+            Vaheed.
           </span>
         </h1>
 
-        {/* Subtitle */}
-        <p className="mt-8 max-w-2xl text-lg md:text-xl lg:text-2xl text-muted leading-relaxed">
-          <WordsReveal text={site.tagline} delay={1.2} />
+        <p className="rise d3 mt-8 max-w-[620px] text-[17px] leading-[1.55] text-muted md:text-xl">
+          Full-stack engineer with 4+ years shipping production platforms — new product features,
+          fast APIs and <strong className="font-semibold text-fg">AI-powered analytics</strong> —
+          built, deployed and released end to end.
         </p>
 
-        {/* CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 1.7 }}
-          className="mt-12 flex flex-wrap items-center gap-4"
-        >
+        <div className="rise d4 mt-10 flex flex-wrap gap-3.5">
           <a
             href="#work"
-            className="group relative inline-flex items-center gap-2 rounded-full bg-fg text-bg px-6 py-3 font-medium text-sm overflow-hidden transition-transform hover:scale-[1.02] active:scale-[0.98]"
+            className="btn inline-flex min-h-[56px] basis-full items-center justify-center gap-3 rounded-full bg-fg px-7 text-base font-semibold text-ink sm:basis-auto"
           >
-            <span>View work</span>
-            <FaArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+            See the work
+            <ArrowRight size={18} />
           </a>
           <a
-            href={`mailto:${site.email}`}
-            className="group relative inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface/60 backdrop-blur-sm px-6 py-3 font-medium text-sm hover:border-accent hover:text-accent transition-colors"
+            href={site.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn inline-flex min-h-[56px] basis-full items-center justify-center rounded-full border-[1.5px] border-line-2 px-7 text-base font-medium text-fg sm:basis-auto"
           >
-            <span>Get in touch</span>
-            <BorderBeam size={120} duration={8} />
+            Download CV
           </a>
-        </motion.div>
+        </div>
 
-        {/* Currently row */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 2.0 }}
-          className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl"
+        <div
+          className="rise d5 mt-14 grid max-w-[720px] border-t border-line"
+          style={{ gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))" }}
         >
-          {currently.map((c) => (
-            <div key={c.label} className="border-l border-border pl-4">
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-subtle">
-                {c.label}
+          {heroInfo.map((item) => (
+            <div key={item.label} className="pr-5 pt-[18px]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+                {item.label}
               </p>
-              <p className="mt-1.5 text-sm text-fg/85">{c.value}</p>
+              <p className="mt-2 text-sm">
+                {item.href ? (
+                  <a
+                    href={item.href}
+                    className="font-semibold text-accent underline underline-offset-4"
+                  >
+                    {item.value} {item.suffix}
+                  </a>
+                ) : (
+                  item.value
+                )}
+              </p>
             </div>
           ))}
-        </motion.div>
+        </div>
+      </div>
 
-        {/* Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 2.5 }}
-          className="mt-20 hidden md:flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-subtle"
-        >
-          <FaArrowDown className="size-3 animate-bounce" />
-          <span>Scroll to explore</span>
-        </motion.div>
-      </Container>
+      {/* Portrait */}
+      <div className="flex flex-[1_1_300px] justify-center py-6">
+        <div className="relative w-[380px] max-w-[calc(100%-16px)]">
+          <div
+            className="slab absolute rounded-[28px] bg-accent"
+            style={{ inset: "18px -14px -18px 14px" }}
+          />
+          <div className="portrait relative overflow-hidden rounded-[28px] border-2 border-bg bg-surface">
+            <Image
+              src={site.portrait}
+              alt="Portrait of Masood Akhtar Vaheed"
+              width={800}
+              height={1000}
+              priority
+              sizes="(max-width: 760px) 90vw, 380px"
+              className="block aspect-[4/5] w-full object-cover"
+              style={{ objectPosition: "50% 50%" }}
+            />
+            <div className="absolute inset-x-0 top-0 flex items-center justify-between p-5 font-mono text-xs uppercase tracking-[0.08em]">
+              <span>Hyderabad, IN</span>
+              <span className="text-accent">● Available</span>
+            </div>
+          </div>
+          <div className="sticker absolute -bottom-6 -left-2 flex h-24 w-24 items-center justify-center rounded-full bg-fg text-center font-display text-[13px] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink md:-bottom-[30px] md:-left-[30px] md:h-[124px] md:w-[124px] md:text-[17px]">
+            Ships
+            <br />
+            fast,
+            <br />
+            ships clean
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

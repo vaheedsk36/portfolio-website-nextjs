@@ -19,3 +19,12 @@ export function formatDateMono(iso) {
   const day = String(d.getDate()).padStart(2, "0");
   return `${y}.${m}.${day}`;
 }
+
+// "31 Oct 2026" — CSS text-transform handles the uppercase in the design.
+export function formatDatePost(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  const day = String(d.getDate()).padStart(2, "0");
+  const month = d.toLocaleDateString("en-US", { month: "short" });
+  return `${day} ${month} ${d.getFullYear()}`;
+}

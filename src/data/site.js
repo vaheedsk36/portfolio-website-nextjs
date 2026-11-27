@@ -2,158 +2,178 @@ export const site = {
   name: "Masood Akhtar Vaheed",
   shortName: "Vaheed Shaik",
   initials: "mav",
-  role: "Software Engineer",
+  role: "Full-Stack Engineer",
   tagline:
-    "Full-stack engineer at 1Digitalstack.ai. 4+ years building production platforms — from migrations and APIs to AI-augmented analytics.",
-  pillStatus: "Full-Stack Engineer · Open for Freelance",
+    "Full-stack engineer with 4+ years shipping production platforms — new product features, fast APIs and AI-powered analytics — built, deployed and released end to end.",
+  pillStatus: "Full-stack engineer · Open for freelance",
   location: "Hyderabad, India",
   email: "vaheedsk36@gmail.com",
   resume: "/files/vaheed_cv.pdf",
   url: "https://vaheedshaik.tech",
   replyWithin: "Replies within a day.",
-  avatar: "/images/profile-casual.jpg",
-  portrait: "/images/profile-blazer.jpg",
+  avatar: "/images/profile-dark.png",
+  portrait: "/images/profile-dark.png",
+  randomstack: "https://apps.randomstack.online/",
 };
+
+// Three hero info items (replaces the old `currently` block in the hero).
+export const heroInfo = [
+  { label: "Available for", value: "Freelance & product builds" },
+  { label: "Also building", value: "Randomstack", href: "#randomstack", suffix: "↓" },
+  { label: "Based in", value: "Hyderabad · works remote" },
+];
 
 export const socials = [
   { label: "GitHub", href: "https://github.com/vaheedsk36", handle: "@vaheedsk36" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/sk36/", handle: "@sk36" },
   { label: "Medium", href: "https://medium.com/@vaheedsk36", handle: "@vaheedsk36" },
-  { label: "Instagram", href: "https://www.instagram.com/codersk36/", handle: "@codersk36" },
   { label: "X", href: "https://twitter.com/codersk36", handle: "@codersk36" },
+  { label: "Randomstack", href: "https://apps.randomstack.online/", handle: "apps.randomstack.online" },
 ];
 
 export const about = [
-  "I'm a full-stack engineer with 4+ years at 1Digitalstack.ai. My day-to-day swings between modernizing legacy stacks, designing performant APIs, shipping the user-facing layers, and lately, building configuration-driven analytics dashboards with AI-augmented insights.",
-  "Some recent wins: a solo PugJS → React migration on Reviniti — our e-commerce analytics product — that delivered 40% page-load gains and shaved development cycles in half; a self-serve newsletter platform with a custom drag-and-drop editor that drove a 40% lift in engagement; and a Sphinx-backed search system over 1M+ records that's now 70% faster.",
-  "I reach for TypeScript, React, Node, Postgres, and Docker. I mentor the junior engineers on my team, write occasionally on Medium, and stay close to where the AI-tooling stack is heading (currently exploring MCP and agentic patterns).",
-];
-
-export const currently = [
-  { label: "Currently", value: "Software Engineer 3 @ 1Digitalstack.ai" },
-  { label: "Exploring", value: "Model Context Protocol (MCP), LangChain agents" },
-  { label: "Reading", value: "Designing Data-Intensive Applications" },
+  "Most of my days go into building new product features end to end — from API design to the interface — and getting them safely to production through CI/CD, deployments and releases. Lately, that means AI-powered analytics and AI tooling for my team.",
+  "I mentor junior engineers, write occasionally on Medium, and stay close to where AI tooling is heading — currently deep in MCP and agentic patterns.",
 ];
 
 export const experience = [
   {
     company: "1Digitalstack.ai",
     location: "Remote",
+    period: "Mar 2022 — Now · 4+ yrs",
     roles: [
       {
         title: "Software Engineer 3",
-        period: "Apr 2025 — Present",
-        bullets: [
-          "Leading the development of a configuration-driven analytics dashboard with AI-powered insights for enterprise decision-making.",
-          "Collaborating on a market-intelligence chatbot interface powered by LangChain — built the frontend and middleware service.",
-          "Mentoring junior engineers through planning sessions, code reviews, and 1:1 guidance.",
-          "Cross-functional collaboration to streamline analytics workflows across product and ops.",
-        ],
-        stack: ["React", "TypeScript", "Node.js", "LangChain", "PostgreSQL"],
+        period: "Apr 2025 — Now",
+        current: true,
+        summary:
+          "Leading a config-driven analytics dashboard with AI insights. Built the frontend and middleware of a LangChain chatbot. Owning deployments and production releases. Mentoring junior engineers.",
       },
       {
         title: "Software Engineer 2",
         period: "Apr 2024 — May 2025",
-        bullets: [
-          "Built a self-serve newsletter platform for e-commerce sellers, with a custom drag-and-drop editor — 40% lift in engagement.",
-          "Implemented scheduling for dashboard updates and automated performance reports.",
-          "Partnered with cross-functional teams to ship integrated, user-friendly flows end-to-end.",
-        ],
-        stack: ["React", "TypeScript", "Node.js", "MJML", "PostgreSQL"],
+        summary:
+          "Self-serve newsletter platform with a custom drag-and-drop editor. Scheduled dashboard updates and automated performance reports.",
       },
       {
         title: "Software Engineer 1",
         period: "Mar 2022 — Mar 2024",
-        bullets: [
-          "Worked on Reviniti — a bid manager + analytics product for e-commerce platforms.",
-          "Solo-migrated the codebase from PugJS to React + TypeScript end-to-end, with proper state management, auth, and a reusable component layer — 40% perf gain, 50% faster dev cycles.",
-          "Designed scalable REST APIs and a Sphinx-based search system over 1M+ records — 70% faster search times.",
-          "Architected an Apache Superset-based BI integration serving 50+ enterprise clients — 30% fewer custom-report requests.",
-        ],
-        stack: ["React", "TypeScript", "PugJS", "Webpack", "Node.js", "PostgreSQL", "Redis", "Sphinx", "Apache Superset"],
+        summary:
+          "Reviniti migration, REST APIs with Sphinx search, and an Apache Superset BI layer for enterprise clients.",
       },
     ],
   },
   {
     company: "Fact.MR",
-    location: "Pune, India",
+    location: "Pune",
+    period: "Dec 2020 — Jul 2021",
     roles: [
       {
-        title: "Associate Consultant L1",
+        title: "Associate Consultant",
         period: "Dec 2020 — Jul 2021",
-        bullets: [
-          "Built automated data-collection systems in Python — 70% faster market analysis processes.",
-          "Designed Power BI dashboards used by clients — 40% engagement increase, 25% faster report delivery.",
-        ],
-        stack: ["Python", "SQL", "Power BI"],
+        summary: "Python data collectors for market analysis and Power BI dashboards for clients.",
       },
     ],
   },
 ];
 
+// Newest first. The section numbers (01, 02…) are assigned after sorting.
 export const selectedWork = [
   {
-    slug: "reviniti-migration",
-    year: "2022 — 2024",
-    title: "Reviniti — PugJS → React/TS migration",
+    slug: "ai-code-reviewer",
+    start: 2026,
+    end: 2026,
+    year: "2026",
+    title: "AI code reviewer & QA platform",
     blurb:
-      "Solo-migrated a critical e-commerce analytics codebase from PugJS to React + TypeScript end-to-end, with proper state management, auth, and a reusable component layer. 40% perf gain, 50% faster development cycles.",
-    stack: ["React", "TypeScript", "Webpack", "Node.js", "PostgreSQL"],
-    href: null,
-    repo: null,
-    confidential: true,
-  },
-  {
-    slug: "newsletter-platform",
-    year: "2024",
-    title: "Self-serve newsletter platform",
-    blurb:
-      "Drag-and-drop email editor + scheduler for e-commerce sellers. Analytics dashboard drove a 40% lift in user engagement.",
-    stack: ["React", "TypeScript", "Node.js", "MJML", "PostgreSQL"],
-    href: null,
-    repo: null,
-    confidential: true,
-  },
-  {
-    slug: "ai-analytics-dashboard",
-    year: "2025",
-    title: "Config-driven analytics dashboard (AI insights)",
-    blurb:
-      "Configuration-driven analytics surface with AI-augmented insights for enterprise decision-making. Currently shipping at 1Digitalstack.ai.",
-    stack: ["React", "TypeScript", "Node.js", "LangChain"],
-    href: null,
-    repo: null,
+      "An in-house AI reviewer for GitLab merge requests that replaced a third-party tool — inline comments with severity and one-click fixes, plus a merge verdict.",
+    points: [
+      "Checks each change against its Linear ticket's acceptance criteria",
+      "Learns from 👎 feedback, per repo — and runs on any model",
+      "Post-deploy AI QA in a headless browser, reported to Slack",
+    ],
+    stack: ["Node.js", "GitLab CI", "Claude Agent SDK", "Playwright"],
+    highlight: true,
     confidential: true,
   },
   {
     slug: "market-intel-chatbot",
+    start: 2025,
+    end: 2025,
     year: "2025",
-    title: "Market-intelligence chatbot — FE & middleware",
+    title: "Market-intelligence chatbot",
     blurb:
-      "Frontend and middleware service for a LangChain-powered market-intelligence chatbot — collaborative effort with the data and platform teams.",
-    stack: ["React", "TypeScript", "Node.js", "LangChain"],
-    href: null,
-    repo: null,
+      "Frontend and middleware for a LangChain-powered chatbot, built with the data and platform teams.",
+    stack: ["React", "Node.js", "LangChain"],
+    highlight: true,
+    confidential: true,
+  },
+  {
+    slug: "ai-analytics-dashboard",
+    start: 2025,
+    end: 2025,
+    year: "2025",
+    title: "Config-driven analytics, with AI insights",
+    blurb:
+      "An analytics surface for enterprise decision-making, assembled from config and narrated by AI.",
+    stack: ["React", "TypeScript", "LangChain"],
+    highlight: false,
+    confidential: true,
+  },
+  {
+    slug: "newsletter-platform",
+    start: 2024,
+    end: 2024,
+    year: "2024",
+    title: "Self-serve newsletter platform",
+    blurb:
+      "A drag-and-drop email editor and scheduler for e-commerce sellers, with analytics on every send.",
+    stack: ["React", "Node.js", "MJML"],
+    highlight: false,
+    confidential: true,
+  },
+  {
+    slug: "reviniti-migration",
+    start: 2022,
+    end: 2024,
+    year: "2022 — 2024",
+    title: "Reviniti: PugJS → React/TS, solo",
+    blurb:
+      "Migrated an e-commerce analytics codebase end to end — state management, auth and a reusable component layer, rebuilt by one engineer.",
+    stack: ["React", "TypeScript", "Webpack", "Node.js"],
+    highlight: false,
     confidential: true,
   },
   {
     slug: "sphinx-search-apis",
+    start: 2023,
+    end: 2023,
     year: "2023",
-    title: "REST APIs + Sphinx search",
-    blurb:
-      "Designed scalable REST APIs with caching and a Sphinx-based search system over 1M+ records — 70% faster search times.",
-    stack: ["Node.js", "Sphinx", "Redis", "PostgreSQL"],
-    href: null,
-    repo: null,
+    title: "REST APIs + Sphinx search over 1M+ records",
+    blurb: "Scalable APIs with caching and a Sphinx-backed search layer.",
+    stack: ["Node.js", "Sphinx", "Redis"],
+    highlight: false,
     confidential: true,
   },
 ];
 
+// Curated, tech-only Medium posts (newest first). The live feed supplies the
+// real date / read-time / brief for each; finance posts in the feed are skipped.
+export const writingPosts = [
+  "linux-kernel-bug-lets-attackers-take-over-mptcp-servers-remotely-aa595ca073d1",
+  "silent-train-how-volt-typhoon-quietly-hijacked-hundreds-of-everyday-devices-3c9794e7183a",
+  "why-ai-makes-us-busier-than-ever-lessons-from-a-full-stack-engineer-a035d35cd51f",
+  "is-vibe-coding-dead-the-uncomfortable-truth-about-ai-agents-and-developer-productivity-3210a877631e",
+  "optimizing-react-applications-top-4-commonly-used-react-optimization-techniques-ebd9576ff705",
+  "is-node-js-dying-trend-analysis-of-node-js-in-2023-8383f0892a4c",
+];
+
 export const archive = [
+  { year: "2026", title: "AI code reviewer & QA platform", made: "1Digitalstack.ai", stack: ["Node.js", "GitLab CI", "Claude Agent SDK", "Playwright"], href: null },
   { year: "2025", title: "Config-driven analytics dashboard (AI insights)", made: "1Digitalstack.ai", stack: ["React", "TypeScript", "LangChain"], href: null },
   { year: "2025", title: "Market-intelligence chatbot — FE & middleware", made: "1Digitalstack.ai", stack: ["React", "TypeScript", "LangChain"], href: null },
   { year: "2024", title: "Self-serve newsletter platform", made: "1Digitalstack.ai", stack: ["React", "TypeScript", "Node.js", "MJML"], href: null },
-  { year: "2023", title: "Apache Superset BI platform (50+ clients)", made: "1Digitalstack.ai", stack: ["React", "Apache Superset", "PostgreSQL"], href: null },
+  { year: "2023", title: "Apache Superset BI platform", made: "1Digitalstack.ai", stack: ["React", "Apache Superset", "PostgreSQL"], href: null },
   { year: "2023", title: "REST APIs + Sphinx search (1M+ records)", made: "1Digitalstack.ai", stack: ["Node.js", "Sphinx", "Redis"], href: null },
   { year: "2022 — 2024", title: "Reviniti — PugJS → React/TS migration", made: "1Digitalstack.ai", stack: ["React", "TypeScript", "Webpack"], href: null },
   { year: "2024", title: "Movie Magnet", made: "Side", stack: ["React", "Vite"], href: "https://movie-magnet-smoky.vercel.app/", repo: "https://github.com/vaheedsk36/movie-magnet" },
@@ -169,52 +189,29 @@ export const archive = [
   { year: "2020", title: "Snake Game", made: "Side", stack: ["JavaScript"], href: "https://vaheedsk36.github.io/Snake-game" },
 ];
 
+// The 15 chips shown in About, in order.
 export const stack = {
-  reachFor: ["TypeScript", "React", "Next.js", "Node.js", "PostgreSQL", "Redis", "Docker", "REST APIs", "Tailwind CSS"],
-  comfortable: ["JavaScript", "Python", "Express", "MongoDB", "LangChain", "MJML", "Webpack", "Vite", "PugJS", "Bootstrap", "SASS", "Trino", "RabbitMQ", "Keycloak", "Nginx", "Apache", "Git", "GitHub Actions", "GitLab", "Apache Superset", "Sphinx"],
-  pastLife: ["jQuery", "Power BI", "Excel"],
+  reachFor: [
+    "TypeScript", "React", "Next.js", "Node.js", "PostgreSQL", "Redis", "Docker",
+    "GitLab CI/CD", "GitHub Actions", "Nginx", "Linux", "AWS", "GCP", "LangChain", "Python",
+  ],
 };
+
+// The scrolling tool strip (lime ribbon).
+export const toolStrip = [
+  "TypeScript", "React", "Next.js", "Node.js", "PostgreSQL", "Redis",
+  "Docker", "CI/CD", "AWS", "GCP", "Python", "LangChain",
+];
 
 export const navLinks = [
   { label: "Work", href: "/#work" },
+  { label: "Randomstack", href: "/#randomstack" },
+  { label: "Experience", href: "/#experience" },
   { label: "Writing", href: "/#writing" },
   { label: "About", href: "/#about" },
   { label: "Archive", href: "/archive" },
   { label: "Uses", href: "/uses" },
 ];
-
-export const stats = [
-  { value: 4, suffix: "+", label: "Years at 1Digitalstack" },
-  { value: 5, suffix: "", label: "Prod projects shipped" },
-  { value: 50, suffix: "+", label: "Enterprise clients served" },
-];
-
-export const techMarquee = {
-  row1: [
-    { name: "TypeScript", icon: "TbBrandTypescript", color: "#3178C6" },
-    { name: "React", icon: "FaReact", color: "#61DAFB" },
-    { name: "Next.js", icon: "SiNextdotjs", color: "#FFFFFF" },
-    { name: "Node.js", icon: "FaNodeJs", color: "#22C55E" },
-    { name: "Express", icon: "SiExpress", color: "#FFFFFF" },
-    { name: "Python", icon: "FaPython", color: "#3776AB" },
-    { name: "Tailwind", icon: "SiTailwindcss", color: "#06B6D4" },
-    { name: "Redux", icon: "TbBrandRedux", color: "#A78BFA" },
-    { name: "Vite", icon: "SiVite", color: "#A78BFA" },
-    { name: "REST APIs", icon: "SiPostman", color: "#FF6C37" },
-  ],
-  row2: [
-    { name: "PostgreSQL", icon: "SiPostgresql", color: "#4DB8FF" },
-    { name: "MongoDB", icon: "SiMongodb", color: "#22C55E" },
-    { name: "Redis", icon: "SiRedis", color: "#F97316" },
-    { name: "Docker", icon: "FaDocker", color: "#2496ED" },
-    { name: "LangChain", icon: "SiLangchain", color: "#22D3EE" },
-    { name: "RabbitMQ", icon: "SiRabbitmq", color: "#F97316" },
-    { name: "Nginx", icon: "SiNginx", color: "#22C55E" },
-    { name: "Linux", icon: "SiLinux", color: "#FACC15" },
-    { name: "Git", icon: "BsGit", color: "#F97316" },
-    { name: "GitHub Actions", icon: "SiGithubactions", color: "#A78BFA" },
-  ],
-};
 
 export const uses = {
   hardware: [
@@ -227,7 +224,7 @@ export const uses = {
     { label: "Editor", value: "VS Code" },
     { label: "AI pairing", value: "Claude Code" },
     { label: "Terminal", value: "Warp / iTerm2 with Zsh" },
-    { label: "Font", value: "Geist Mono, JetBrains Mono" },
+    { label: "Font", value: "JetBrains Mono" },
   ],
   daily: [
     { label: "Notes", value: "Obsidian, plain Markdown" },

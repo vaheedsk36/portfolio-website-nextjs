@@ -1,78 +1,78 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
-import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
-import { site, navLinks } from "@/data/site";
-import MobileDrawer from "./MobileDrawer";
+import { ArrowUpRight } from "./Glyphs";
+
+const pillLinks = [
+  { label: "Work", id: "work" },
+  { label: "Randomstack", id: "randomstack" },
+  { label: "Experience", id: "experience" },
+  { label: "Writing", id: "writing" },
+  { label: "About", id: "about" },
+];
 
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("work");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const sections = pillLinks
+      .map((l) => document.getElementById(l.id))
+      .filter(Boolean);
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]) setActive(visible[0].target.id);
+      },
+      { rootMargin: "-40% 0px -55% 0px", threshold: [0, 0.25, 0.5] }
+    );
+
+    sections.forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <motion.header
-      initial={{ y: -20, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, delay: 0.2 }}
-      className={cn(
-        "sticky top-0 z-40 w-full transition-all duration-300",
-        scrolled
-          ? "border-b border-border bg-bg/70 backdrop-blur-xl"
-          : "border-b border-transparent"
-      )}
-    >
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5 md:px-6">
-        <Link
-          href="/"
-          className="group inline-flex items-baseline text-fg hover:text-accent transition-colors"
-          aria-label="Home"
-        >
-          <span className="font-semibold text-[15px] tracking-tight">{site.shortName}</span>
-          <span className="text-accent font-semibold text-[15px]">.</span>
-        </Link>
+    <header className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4 px-5 py-6 md:px-10 md:py-7">
+      <a
+        href="#top"
+        className="font-display text-[28px] font-extrabold tracking-[-0.04em] text-fg"
+        aria-label="Home"
+      >
+        mav<span className="text-accent">.</span>
+      </a>
 
-        <nav className="hidden md:flex items-center gap-7 absolute left-1/2 -translate-x-1/2">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="relative font-mono text-[12px] uppercase tracking-[0.1em] text-muted hover:text-fg transition-colors group"
-            >
-              {link.label}
-              <span className="absolute -bottom-1 left-0 h-px w-0 bg-accent transition-all duration-300 group-hover:w-full" />
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-3">
+      <nav
+        aria-label="Primary"
+        className="nav order-3 flex w-full flex-nowrap gap-1 overflow-x-auto rounded-full border border-line bg-surface p-1.5 md:order-none md:w-auto md:flex-wrap"
+      >
+        {pillLinks.map((l) => (
           <a
-            href={site.resume}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:inline-flex font-mono text-[12px] uppercase tracking-[0.1em] text-muted hover:text-fg transition-colors"
+            key={l.id}
+            href={`#${l.id}`}
+            aria-current={active === l.id ? "true" : undefined}
+            className={cn(
+              "whitespace-nowrap rounded-full px-[18px] py-2.5 text-sm transition-colors",
+              active === l.id
+                ? "bg-fg font-semibold text-ink"
+                : "text-fg hover:text-accent"
+            )}
           >
-            CV
+            {l.label}
           </a>
-          <button
-            type="button"
-            onClick={() => window.dispatchEvent(new Event("open-cmdk"))}
-            className="hidden md:inline-flex items-center gap-2 rounded-md border border-border bg-surface/60 backdrop-blur-sm px-2 py-1 font-mono text-[11px] text-muted hover:text-fg hover:border-border-strong transition-colors"
-            aria-label="Open command menu"
-          >
-            <span>⌘</span>
-            <span>K</span>
-          </button>
-          <MobileDrawer />
-        </div>
-      </div>
-    </motion.header>
+        ))}
+      </nav>
+
+      <a
+        href="#contact"
+        className="btn inline-flex min-h-[44px] items-center gap-2.5 rounded-full bg-accent px-[22px] text-sm font-bold text-ink"
+      >
+        Let&rsquo;s talk
+        <ArrowUpRight size={16} />
+      </a>
+    </header>
   );
 }

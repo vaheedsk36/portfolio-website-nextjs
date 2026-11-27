@@ -1,7 +1,7 @@
 import next from "eslint-config-next";
 
-export default [
-  ...next(),
+const config = [
+  ...next,
   {
     rules: {
       "react/no-unescaped-entities": "off",
@@ -9,3 +9,5 @@ export default [
     },
   },
 ];
+
+export default config;
