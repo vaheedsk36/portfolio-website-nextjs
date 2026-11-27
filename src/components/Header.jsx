@@ -47,7 +47,7 @@ export default function Header() {
 
       <nav
         aria-label="Primary"
-        className="nav order-3 flex w-full flex-nowrap gap-1 overflow-x-auto rounded-full border border-line bg-surface p-1.5 md:order-none md:w-auto md:flex-wrap"
+        className="nav order-3 flex w-full min-w-0 flex-nowrap gap-1 overflow-x-auto rounded-full border border-line bg-surface p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:order-none md:w-auto md:flex-wrap md:overflow-visible"
       >
         {pillLinks.map((l) => (
           <a
