@@ -79,11 +79,8 @@ export default function Hero() {
 
       {/* Portrait */}
       <div className="flex flex-[1_1_300px] justify-center py-6">
-        <div className="relative w-[380px] max-w-[calc(100%-16px)]">
-          <div
-            className="slab absolute rounded-[28px] bg-accent"
-            style={{ inset: "18px -14px -18px 14px" }}
-          />
+        <div className="relative w-full max-w-[380px]">
+          <div className="slab absolute left-3 -right-1.5 top-3 -bottom-3 rounded-[28px] bg-accent md:left-[14px] md:-right-[14px] md:top-[18px] md:-bottom-[18px]" />
           <div className="portrait relative overflow-hidden rounded-[28px] border-2 border-bg bg-surface">
             <Image
               src={site.portrait}
